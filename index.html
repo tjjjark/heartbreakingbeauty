@@ -214,11 +214,11 @@ var FS=['precision highp float;varying vec2 v;uniform sampler2D T;',
 ' p+=WA*vec2(sin(q.y*1.3+t*.35)+.6*sin(q.x*.7+q.y*1.9-t*.27),cos(q.x*1.1-t*.31)+.6*cos(q.y*.8+q.x*1.7+t*.23));',
 ' float m=RR>1.?1.-smoothstep(RR*.3,RR,r+8.*sin(q.x*3.+t*.9)*sin(q.y*2.6-t*.7)*RR/200.):0.;',
 ' vec2 c=R*.5;vec2 pm=(p-c)/S+c-P;',
-' float k=DD*m+SP;',
+' float k=DD*.45*m+SP;',
 ' vec2 o0=rot(U,.5)*k,o1=rot(U,2.5944)*k,o2=rot(U,4.6888)*k;',
 ' float g0=gr(pm);',
 ' vec3 col=vec3(sqrt(gr(pm+o0)),sqrt(gr(pm+o1)),sqrt(gr(pm+o2)))*sqrt(g0);',
-' gl_FragColor=vec4(col,1.);}'].join('\n');
+' gl_FragColor=vec4(mix(vec3(g0),col,.5),1.);}'].join('\n');
 var DPR=Math.min(devicePixelRatio||1,1.5);
 function glInit(s){
   var cv=document.createElement('canvas');cv.className='gl';
@@ -262,7 +262,7 @@ function glDraw(t){
     g.uniform2f(L.P,-q.x*q.D*.8,-q.y*q.D*.55);g.uniform1f(L.S,1.12);
     g.uniform2f(L.M,FX.qx-r.left,FX.qy-r.top);g.uniform2f(L.V,WV.x*FX.a,WV.y*FX.a);g.uniform2f(L.U,FX.ux,FX.uy);
     g.uniform1f(L.RR,FX.R||0);g.uniform1f(L.DD,FX.d||0);
-    g.uniform1f(L.SP,RM?0:.6+Math.min(2.5,spd*.18)); // immer ein Hauch CMYK, mehr bei Bewegung
+    g.uniform1f(L.SP,RM?0:.4+Math.min(1,spd*.08)); // immer ein Hauch CMYK, mehr bei Bewegung
     g.uniform1f(L.WA,RM?0:.5+Math.min(1,spd*.1)+Math.min(1,Math.hypot(q.vx,q.vy)*18));
     g.uniform1f(L.BU,RM?0:.005*FX.a);g.uniform1f(L.t,t/1000);
     g.drawArrays(g.TRIANGLE_STRIP,0,4);
@@ -706,7 +706,9 @@ function setMenu(on){
   document.body.classList.toggle('menu',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Index schliessen':'Index öffnen');
   GR.el.setAttribute('aria-hidden',!on);if(on)openGraph();else closeGraph();
 }
-mb.addEventListener('click',function(){setMenu(!document.body.classList.contains('menu'));});
+var GRAPH_ON=false; // Graph vorerst gesperrt, bis der Are.na-Kanal gebaut ist – auf true setzen, um ihn freizuschalten
+if(!GRAPH_ON){mb.setAttribute('aria-disabled','true');mb.setAttribute('aria-label','Index folgt');}
+mb.addEventListener('click',function(){if(!GRAPH_ON)return;setMenu(!document.body.classList.contains('menu'));});
 addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(GR.sel)closePanel();else setMenu(false);});
 
 /* ---------- Cursor ---------- */
