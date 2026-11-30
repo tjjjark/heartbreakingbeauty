@@ -427,7 +427,11 @@ function toggleRound(id,only){
 function initGraph(g){
   GR.sample=!!(g&&g.sample);
   GR.rounds=(g&&g.rounds)||[];GR.rounds.forEach(function(r){GR.rById[r.id]=r;});
-  GR.nodes=((g&&g.nodes)||[]).map(function(n){n.deg=0;n.nb={};n.a=1;n.la=0;n.f=0;GR.byId[n.id]=n;return n;});
+  GR.nodes=((g&&g.nodes)||[]).map(function(n){n.deg=0;n.nb={};n.a=1;n.la=0;n.f=0;GR.byId[n.id]=n;
+    // Textblöcke ohne Titel: der Text selbst ist die Beschriftung; Gattungs-Präfixe (Book:, Movie: …) fallen weg
+    if(!n.title){var d=document.createElement('div');d.innerHTML=n.content||n.description||'';var tx=(d.textContent||'').replace(/\s+/g,' ').trim();if(tx){n.title=tx;n.auto=true;}}
+    n.title=(n.title||'').replace(/^(book|buch|movie|film|article|artikel|essay|paper|podcast|video|text|project|projekt|website|link)\s*:\s*/i,'');
+    return n;});
   // Jede Runde wird selbst ein Punkt in der Wolke: das Datum steht am Anfang ihres Pfads
   var E=((g&&g.edges)||[]).slice(),HUB=[];
   GR.rounds.forEach(function(r){
@@ -650,7 +654,7 @@ function fillCard(n){
   if(n.date){if(n.description)C.appendChild(el('div','t')).insertAdjacentHTML('beforeend',clean(n.description));return;}
   if(!n.image){
     var t=el('div','t');
-    if(n.title)t.appendChild(el('b')).textContent=n.title;
+    if(n.title&&!n.auto)t.appendChild(el('b')).textContent=n.title;
     var txt=n.content||n.description;if(txt)t.insertAdjacentHTML('beforeend',clean(txt));
     C.appendChild(t);
   }
@@ -706,7 +710,7 @@ function setMenu(on){
   document.body.classList.toggle('menu',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Index schliessen':'Index öffnen');
   GR.el.setAttribute('aria-hidden',!on);if(on)openGraph();else closeGraph();
 }
-var GRAPH_ON=false; // Graph vorerst gesperrt, bis der Are.na-Kanal gebaut ist – auf true setzen, um ihn freizuschalten
+var GRAPH_ON=true; // Graph vorerst gesperrt, bis der Are.na-Kanal gebaut ist – auf true setzen, um ihn freizuschalten
 if(!GRAPH_ON){mb.setAttribute('aria-disabled','true');mb.setAttribute('aria-label','Index folgt');}
 mb.addEventListener('click',function(){if(!GRAPH_ON)return;setMenu(!document.body.classList.contains('menu'));});
 addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(GR.sel)closePanel();else setMenu(false);});
