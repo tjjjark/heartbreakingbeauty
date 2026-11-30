@@ -10,7 +10,18 @@
    "path": [
     "3659245",
     "53260342",
-    "53260362"
+    "53260362",
+    "53547379",
+    "53547410",
+    "53547475",
+    "53547517",
+    "53547582",
+    "53547602",
+    "53547620",
+    "53547643",
+    "53547680",
+    "53547702",
+    "53547726"
    ]
   }
  ],
@@ -68,6 +79,160 @@
    "rounds": [
     "two-zero-two-six-one-zero-one-eight"
    ]
+  },
+  {
+   "id": "53547379",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>LysP8, Loeliger Strub</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547379",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547410",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>Rethinking Repair, Steve J. Jackson</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547410",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547475",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>The City in the City. Architecture and Change in London's Financial District. Amy Thomas</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547475",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547517",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>You shouldn't throw the baby out with the bathwater</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547517",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547582",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>OBSOLESCENCE. An Architectural History. Daniel Abramson</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547582",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547602",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>Project MKUltra</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547602",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547620",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>Naza (Movie)</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547620",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547643",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>The History of Concrete, John Wilson</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547643",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547680",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>A good life for the 99% isn't a pipe dream: it can be done. Here's how. Thomas Piketty</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547680",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547702",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>East of Eden. John Steinbeck</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547702",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53547726",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>Singapore's Air Pollution</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53547726",
+   "comments": 0,
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
   }
  ],
  "edges": [
@@ -81,6 +246,83 @@
   {
    "s": "53260342",
    "t": "53260362",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53260362",
+   "t": "53547379",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547379",
+   "t": "53547410",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547410",
+   "t": "53547475",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547475",
+   "t": "53547517",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547517",
+   "t": "53547582",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547582",
+   "t": "53547602",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547602",
+   "t": "53547620",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547620",
+   "t": "53547643",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547643",
+   "t": "53547680",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547680",
+   "t": "53547702",
+   "rounds": [
+    "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "s": "53547702",
+   "t": "53547726",
    "rounds": [
     "two-zero-two-six-one-zero-one-eight"
    ]
