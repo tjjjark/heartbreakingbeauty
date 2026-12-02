@@ -710,7 +710,7 @@ function setMenu(on){
   document.body.classList.toggle('menu',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Index schliessen':'Index öffnen');
   GR.el.setAttribute('aria-hidden',!on);if(on)openGraph();else closeGraph();
 }
-var GRAPH_ON=true; // Graph vorerst gesperrt, bis der Are.na-Kanal gebaut ist – auf true setzen, um ihn freizuschalten
+var GRAPH_ON=false; // Graph vorerst gesperrt, bis der Are.na-Kanal gebaut ist – auf true setzen, um ihn freizuschalten
 if(!GRAPH_ON){mb.setAttribute('aria-disabled','true');mb.setAttribute('aria-label','Index folgt');}
 mb.addEventListener('click',function(){if(!GRAPH_ON)return;setMenu(!document.body.classList.contains('menu'));});
 addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(GR.sel)closePanel();else setMenu(false);});
