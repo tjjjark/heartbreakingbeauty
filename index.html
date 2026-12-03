@@ -47,6 +47,8 @@ img{-webkit-user-drag:none;user-select:none;max-width:none}
 .hero{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr}
 .hero .ink{height:100%}
 .half.l{background:#fff}.half.r{background:#000}
+.hero{touch-action:none}
+html.grab,html.grab *{user-select:none;-webkit-user-select:none}
 /* Schrift über der geteilten Fläche: Differenz – schwarz auf Weiss, weiss auf Schwarz, auch mitten im Buchstaben */
 #tt,.about{mix-blend-mode:difference}
 body.menu #tt{mix-blend-mode:normal}
@@ -277,24 +279,52 @@ items.forEach(glInit);
 
 /* ---------- Titel: Buchstaben aus Anybody, die Maus staucht sie ---------- */
 var LET=[];
-function wave(k,t){return 700+150*Math.sin(k*.55+t/3200)+50*Math.sin(k*1.1-t/2300+1.3);} // 500–900, wandert langsam durch die Buchstaben
+// bei jedem Laden neu gewürfelt: Lage und Länge der Dicken-Welle
+var WV1=Math.random()*6.28,WV2=Math.random()*6.28,WF1=.4+Math.random()*.35,WF2=.9+Math.random()*.5;
+function wave(k,t){return 700+150*Math.sin(k*WF1+WV1+t/3200)+50*Math.sin(k*WF2+WV2-t/2300);} // 500–900, wandert langsam durch die Buchstaben
 (function(){
   // Ruhebreiten: ein fester Mix aus gestaucht (50) und gestreckt (150)
-  var MIX=[150,50,140,80,150,50,118,150,50,150,96,50,150, 50,150,72,150,50,136];   // Breite (wdth 50–150)
+  // Breiten: bei jedem Laden neu gemischt, meist ganz gestaucht oder ganz gestreckt, selten dazwischen
+  var MIX=[],prev=0;for(var m=0;m<19;m++){var r=Math.random(),v=r<.42?50+r*40:r>.58?150-(1-r)*40:75+Math.random()*50;
+    if(m&&Math.abs(v-prev)<25)v=prev<100?Math.min(150,v+55):Math.max(50,v-55); prev=v;MIX.push(Math.round(v));} // Nachbarn sollen sich unterscheiden
   // Dicke: eine weiche Welle durch beide Wörter, Nachbarn unterscheiden sich nur wenig // Gewicht (wght 100–900): fett und haarfein gemischt
   ['.w1','.w2'].forEach(function(sel){
     var w=document.querySelector('#tt '+sel),txt=w.textContent;w.textContent='';
     txt.split('').forEach(function(ch){var e=document.createElement('i');e.textContent=ch;w.appendChild(e);
-      var k=LET.length;var r0=MIX[k%MIX.length];LET.push({el:e,k:k,w:sel==='.w1'?0:1,rest:r0,s:r0,d:r0,f:0,g:0,wg:wave(k,0),ph:k*1.7});});
+      var k=LET.length;var r0=MIX[k%MIX.length];LET.push({el:e,k:k,w:sel==='.w1'?0:1,rest:r0,s:r0,d:r0,f:0,g:0,wo:0,wg:wave(k,0),ph:k*1.7});});
   });
 })();
 /* Die Maus knetet die Buchstaben wie Ton: was sie staucht, bleibt gestaucht – und die Breite wandert zu den Nachbarn im selben Wort.
    Die Gesamtbreite jedes Worts bleibt gleich, darum wird es nie ganz zusammengedrückt. Gestaucht = fetter, gedehnt = leichter. */
 var LP={x:0,y:0,ok:0};
+/* Ziehen: einen Buchstaben packen und waagrecht ziehen = breiter/schmaler (die Nachbarn im Wort geben nach), senkrecht = fetter/leichter */
+var DR=null;
+function letterAt(x,y){var best=null,bd=1e9;LET.forEach(function(l){var b=l.el.getBoundingClientRect(),pad=Math.max(8,b.height*.15);
+  if(x>b.left-pad&&x<b.right+pad&&y>b.top-pad&&y<b.bottom+pad){var d=Math.abs(x-(b.left+b.right)/2);if(d<bd){bd=d;best=l;}}});return best;}
+function shift(l,delta){ // Breite des gepackten Buchstabens ändern, Ausgleich vor allem bei den nahen Nachbarn
+  var want=Math.max(50,Math.min(150,l.s+delta))-l.s;if(!want)return;
+  var L=LET.filter(function(o){return o.w===l.w&&o!==l;}),room=0;
+  L.forEach(function(o){var p=Math.exp(-Math.abs(o.k-l.k)/1.6);o.g=p*(want>0?o.s-50:150-o.s);room+=o.g;});
+  if(room<=0)return;var got=Math.sign(want)*Math.min(Math.abs(want),room);
+  l.s+=got;L.forEach(function(o){o.s-=got*o.g/room;});
+}
+document.addEventListener('pointerdown',function(e){
+  if(document.body.classList.contains('menu')||e.button>0||e.target.closest('#mb'))return;
+  var l=letterAt(e.clientX,e.clientY);if(!l)return;
+  DR={l:l,x:e.clientX,y:e.clientY,id:e.pointerId};document.documentElement.classList.add('grab');e.preventDefault();
+});
+addEventListener('pointermove',function(e){
+  if(!DR||e.pointerId!==DR.id)return;
+  var b=DR.l.el.getBoundingClientRect(),dx=e.clientX-DR.x,dy=e.clientY-DR.y;DR.x=e.clientX;DR.y=e.clientY;
+  shift(DR.l,dx*100/Math.max(40,b.height*1.4));                    // ca. eine Buchstabenhöhe ziehen = volle Spanne
+  LET.forEach(function(o){if(o.w!==DR.l.w)return;var p=Math.exp(-Math.abs(o.k-DR.l.k)/1.2);o.wo=Math.max(-450,Math.min(450,o.wo-dy*p*4));});
+},{passive:true});
+function endDrag(){DR=null;document.documentElement.classList.remove('grab');}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 function letters(t,on){
   var sig=Math.max(70,W*.07),mv=0;
   if(on&&PX.on){if(LP.ok)mv=Math.hypot(PX.cx-LP.x,PX.cy-LP.y);LP.x=PX.cx;LP.y=PX.cy;LP.ok=1;}else LP.ok=0;
-  var rate=Math.min(.22,mv*.0035); // nur Bewegung knetet, eine ruhende Maus nicht
+  var rate=DR?0:Math.min(.22,mv*.0035); // nur Bewegung knetet, eine ruhende Maus nicht; beim Ziehen ruht das Kneten
   if(rate>0)[0,1].forEach(function(w){
     var L=LET.filter(function(l){return l.w===w;}),take=0,room=0;
     L.forEach(function(l){var b=l.el.getBoundingClientRect(),dx=b.left+b.width/2-PX.cx,dy=(b.top+b.height/2-PX.cy)*1.5;
@@ -308,7 +338,7 @@ function letters(t,on){
     var wd=Math.max(50,Math.min(150,l.d+(RM?0:Math.sin(t/5200+l.ph)*5)));
     var wr=wave(l.k,RM?0:t),c=(l.rest-l.d)/Math.max(1,l.rest-50),e=(l.d-l.rest)/Math.max(1,150-l.rest);
     var wg=c>0?wr+(900-wr)*Math.min(1,c):wr-(wr-420)*Math.min(1,Math.max(0,e));
-    l.el.style.fontVariationSettings="'wdth' "+wd.toFixed(1)+",'wght' "+Math.max(100,Math.min(900,wg)).toFixed(0);
+    l.el.style.fontVariationSettings="'wdth' "+wd.toFixed(1)+",'wght' "+Math.max(100,Math.min(900,wg+l.wo)).toFixed(0);
   });
 }
 function fitTitle(){ // Grösse so, dass "heartbreaking" in Ruhe knapp die halbe Breite füllt
