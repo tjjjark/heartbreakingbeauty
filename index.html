@@ -46,8 +46,12 @@ img{-webkit-user-drag:none;user-select:none;max-width:none}
 /* Start */
 .hero{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr}
 .hero .ink{height:100%}
+.half.l{background:#fff}.half.r{background:#000}
+/* Schrift über der geteilten Fläche: Differenz – schwarz auf Weiss, weiss auf Schwarz, auch mitten im Buchstaben */
+#tt,.about{mix-blend-mode:difference}
+body.menu #tt{mix-blend-mode:normal}
 #tt{position:fixed;left:0;top:0;width:100%;height:0;margin:0;z-index:12;pointer-events:none;transform-origin:50% 0;will-change:transform;
-  font:900 4.4vw/.86 "Anybody",var(--display);font-stretch:100%;letter-spacing:-.01em;color:#fff;white-space:nowrap;text-shadow:0 0 40px rgba(0,0,0,.12)}
+  font:900 4.4vw/.86 "Anybody",var(--display);font-stretch:100%;letter-spacing:-.01em;color:#fff;white-space:nowrap}
 @font-face{font-family:"Anybody";src:url(fonts/Anybody-VF.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:block}
 #tt i{font-style:normal;display:inline-block}
 #tt span{position:absolute}
@@ -55,7 +59,7 @@ img{-webkit-user-drag:none;user-select:none;max-width:none}
 #tt .w2{left:calc(50% + .12em);top:-.43em} /* beide Wörter auf einer Linie, mittig um die Achse */
 /* Titel: Anybody (variabel, OFL). Jeder Buchstabe hat seine eigene Breite – gemischt gestaucht und gestreckt –, nahe der Maus wird er zusammengedrückt */
 .about{position:absolute;z-index:5;right:max(24px,calc(env(safe-area-inset-right,0px) + 24px));bottom:calc(18vh + env(safe-area-inset-bottom,0px));
-  width:min(34ch,calc(50vw - 48px));margin:0;text-align:right;font:400 clamp(11px,.85vw,13px)/1.45 var(--mono);letter-spacing:0;color:#fff;text-shadow:0 0 24px rgba(0,0,0,.25)}
+  width:min(34ch,calc(50vw - 48px));margin:0;text-align:right;font:400 clamp(11px,.85vw,13px)/1.45 var(--mono);letter-spacing:0;color:#fff}
 
 /* Graph: öffnet sich über das Kreuz als Ebene über der Startseite. Alle Inhalte als Netz; Runden (Are.na-Kanäle) als Pfade in C, M, Y, K */
 #graph{position:fixed;inset:0;z-index:22;--paper:#fff;--ink:#1f4a5a;background:var(--paper);opacity:0;visibility:hidden}
@@ -108,8 +112,12 @@ body.menu #mb i{transform:rotate(45deg)}body.menu #mb i+i{transform:rotate(135de
 <div id="cur"></div>
 
 <section class="hero" id="hero">
+  <!-- Bilder vorerst geparkt (assets/abriss.jpg, assets/tape.jpg). Zum Zurückholen die beiden .half-Zeilen durch diese ersetzen – Bruch, Warp und Parallaxe laufen dann wieder:
   <div class="ink" data-img="abriss" data-pos="42% 50%" data-m="34" data-z="40" data-tilt="5" data-hero="1" role="img" aria-label="Abriss eines Gründerzeithauses"></div>
   <div class="ink" data-img="tape" data-pos="55% 45%" data-m="34" data-z="40" data-tilt="5" data-hero="1" role="img" aria-label="Blätter mit Klebeband-Markierungen"></div>
+  -->
+  <div class="half l"></div>
+  <div class="half r"></div>
   <p class="about" id="about">[description to follow]</p>
 </section>
 
