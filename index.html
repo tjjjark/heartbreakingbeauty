@@ -414,10 +414,9 @@ function parallax(t){
   }
   if(RM){TTq.x=TTq.y=TTq.vx=TTq.vy=0;}else spring(TTq,PX.tx,PX.ty,.03,.82);
   var c=Math.min(1,mm),f=(1-TTS.p)*(1-c),y0=H/2,y1=82,ty=(y0+(y1-y0)*TTS.p)*(1-mm),ss=TTS.s+(1-TTS.s)*mm;
-  tt.style.transform='translate3d('+(TTq.x*16*f).toFixed(2)+'px,'+(ty+TTq.y*10*f).toFixed(2)+'px,0) perspective(900px) rotateY('+(-TTq.x*3*f).toFixed(3)+'deg) rotateX('+(TTq.y*2.5*f).toFixed(3)+'deg) scale('+ss.toFixed(4)+')';
+  tt.style.transform='translate3d(0,'+ty.toFixed(2)+'px,0) scale('+ss.toFixed(4)+')'; // Titel steht still, keine Parallaxe
   if(mm>.001||menu){var g=TTS.g,cc=Math.min(1,(performance.now()-MN1.t0)/400);cc=menu?cc:1-cc;tt.style.color='rgb('+Math.round(g+(31-g)*cc)+','+Math.round(g+(74-g)*cc)+','+Math.round(g+(90-g)*cc)+')';tt.style.textShadow='none';}
   else if(tt.style.textShadow==='none'&&TTS.p<=.01){tt.style.color='rgb('+TTS.g+','+TTS.g+','+TTS.g+')';tt.style.textShadow='';}
-  if(about)about.style.transform='translate3d('+(TTq.x*8).toFixed(2)+'px,'+(TTq.y*6).toFixed(2)+'px,0)';
 }
 addEventListener('pointermove',function(){lastPtr=performance.now();},{passive:true});
 

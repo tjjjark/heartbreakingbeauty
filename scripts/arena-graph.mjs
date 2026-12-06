@@ -53,6 +53,8 @@ function roundDate(c) {
   const t = (c.title || '').trim();
   const m = /^(\d{4})(\d{2})(\d{2})$/.exec(t) || /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
   if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  const k = /^(\d{2})(\d{2})(\d{2})$/.exec(t); // Kurzform JJMMTT, z. B. 261003
+  if (k) return `20${k[1]}-${k[2]}-${k[3]}`;
   return (c.created_at || '').slice(0, 10);
 }
 
