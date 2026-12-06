@@ -2,6 +2,26 @@
  "group": "heartbreaking-beauty-1yelzgdnwcu",
  "rounds": [
   {
+   "id": "two-six-one-two-zero-six",
+   "title": "261206",
+   "date": "2026-12-06",
+   "description": "",
+   "url": "https://www.are.na/heartbreaking-beauty-1yelzgdnwcu/two-six-one-two-zero-six",
+   "path": [
+    "53912830"
+   ]
+  },
+  {
+   "id": "two-six-one-zero-zero-three-_9n-l4dtrz0",
+   "title": "261003",
+   "date": "2026-11-30",
+   "description": "",
+   "url": "https://www.are.na/heartbreaking-beauty-1yelzgdnwcu/two-six-one-zero-zero-three-_9n-l4dtrz0",
+   "path": [
+    "53912949"
+   ]
+  },
+  {
    "id": "two-zero-two-six-one-zero-one-eight",
    "title": "20261018",
    "date": "2026-10-18",
@@ -232,6 +252,40 @@
    "comments": 0,
    "rounds": [
     "two-zero-two-six-one-zero-one-eight"
+   ]
+  },
+  {
+   "id": "53912949",
+   "type": "Text",
+   "title": "",
+   "description": "",
+   "content": "<p>this is a test</p>",
+   "image": null,
+   "source": null,
+   "url": "https://www.are.na/block/53912949",
+   "comments": 0,
+   "rounds": [
+    "two-six-one-zero-zero-three-_9n-l4dtrz0"
+   ]
+  },
+  {
+   "id": "53912830",
+   "type": "Link",
+   "title": "Designing Friction",
+   "description": "<p>A fundamental design principle for techno optimists. How we need to move towards friction in digital culture. By Luna Maurer &amp; Roel Wouters</p>",
+   "content": "",
+   "image": {
+    "thumb": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MzkxMjgzMC9vcmlnaW5hbF83MDEzY2E0OGRiOTU0ZGFiYzZlMGY0NTNjM2Q2YTRkMS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjQwMCwiaGVpZ2h0Ijo0MDAsImZpdCI6Imluc2lkZSIsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sIndlYnAiOnsicXVhbGl0eSI6NzV9LCJqcGVnIjp7InF1YWxpdHkiOjc1fSwicm90YXRlIjpudWxsfX0=",
+    "large": "https://images.are.na/eyJidWNrZXQiOiJhcmVuYV9pbWFnZXMiLCJrZXkiOiI1MzkxMjgzMC9vcmlnaW5hbF83MDEzY2E0OGRiOTU0ZGFiYzZlMGY0NTNjM2Q2YTRkMS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE4MDAsImhlaWdodCI6MTgwMCwiZml0IjoiaW5zaWRlIiwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwid2VicCI6eyJxdWFsaXR5Ijo3NX0sImpwZWciOnsicXVhbGl0eSI6NzV9LCJyb3RhdGUiOm51bGx9fQ==",
+    "w": 2560,
+    "h": 2560,
+    "alt": null
+   },
+   "source": "https://designingfriction.com",
+   "url": "https://www.are.na/block/53912830",
+   "comments": 0,
+   "rounds": [
+    "two-six-one-two-zero-six"
    ]
   }
  ],
