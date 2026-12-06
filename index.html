@@ -778,7 +778,49 @@ function straighten(){
   GR.sim.alpha(RM?.05:.45).restart(); // anstossen: alles springt und federt nach
 }
 
-getJSON('graph.json').then(function(g){if(!g.nodes||!g.nodes.length)throw 0;return g;})
+/* Daten: zuerst live von Are.na (neue Blöcke erscheinen beim nächsten Laden der Seite),
+   sonst die Kopie graph.json, die der GitHub-Abgleich schreibt. Gleiche Logik wie scripts/arena-graph.mjs. */
+var ARENA='https://api.are.na/v3',GROUP='heartbreaking-beauty-1yelzgdnwcu';
+async function arenaAll(path){
+  var out=[];
+  for(var page=1;page<20;page++){
+    var r=await fetch(ARENA+path+(path.indexOf('?')<0?'?':'&')+'per=100&page='+page,{headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error(r.status+' '+path);
+    var j=await r.json(),d=j.data||[],m=j.meta||{};out.push.apply(out,d);
+    var more=m.has_more_pages!=null?m.has_more_pages:(m.total_pages?page<m.total_pages:d.length===100);
+    if(!more||!d.length)break;
+  }
+  return out;
+}
+function arenaMd(x){return (x&&(x.html||x.plain||x.markdown))||'';}
+function arenaImg(i){if(!i)return null;var v=function(k){return (i[k]&&i[k].src)||null;};
+  return {thumb:v('small')||v('square')||v('medium')||i.src||null,large:v('large')||v('medium')||i.src||null,w:i.width||null,h:i.height||null,alt:i.alt_text||null};}
+function arenaDate(c){var t=(c.title||'').trim(),m=/^(\d{4})(\d{2})(\d{2})$/.exec(t)||/^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+  if(m)return m[1]+'-'+m[2]+'-'+m[3];var k=/^(\d{2})(\d{2})(\d{2})$/.exec(t);if(k)return '20'+k[1]+'-'+k[2]+'-'+k[3];return (c.created_at||'').slice(0,10);}
+async function arenaLive(){
+  var chans=(await arenaAll('/groups/'+GROUP+'/contents?type=Channel&sort=created_at_desc')).filter(function(c){return c.type==='Channel'||c.slug;});
+  var lists=await Promise.all(chans.map(function(c){return arenaAll('/channels/'+encodeURIComponent(c.slug)+'/contents?sort=position_asc').catch(function(){return null;});}));
+  var nodes={},order=[],edges={},rounds=[];
+  chans.forEach(function(c,ci){
+    var blocks=lists[ci];if(!blocks)return;var path=[];
+    blocks.forEach(function(b){
+      if(b.type==='Channel')return;var id=String(b.id);
+      if(!nodes[id]){nodes[id]={id:id,type:b.type||'Block',title:b.title||'',description:arenaMd(b.description),content:b.type==='Text'?arenaMd(b.content):'',
+        image:arenaImg(b.image),source:(b.source&&b.source.url)||null,url:'https://www.are.na/block/'+id,comments:b.comment_count||0,rounds:[]};order.push(id);}
+      nodes[id].rounds.push(c.slug);if(path[path.length-1]!==id)path.push(id);
+    });
+    if(!path.length)return; // leere Kanäle zählen nicht als Runde
+    for(var i=1;i<path.length;i++){var p=[path[i-1],path[i]].sort(),key=p[0]+'|'+p[1];
+      if(!edges[key])edges[key]={s:p[0],t:p[1],rounds:[]};if(edges[key].rounds.indexOf(c.slug)<0)edges[key].rounds.push(c.slug);}
+    rounds.push({id:c.slug,title:c.title||c.slug,date:arenaDate(c),description:arenaMd(c.description),url:'https://www.are.na/'+((c.owner&&c.owner.slug)||GROUP)+'/'+c.slug,path:path});
+  });
+  rounds.sort(function(a,b){return a.date<b.date?1:-1;});
+  if(!order.length)throw new Error('leer');
+  return {group:GROUP,rounds:rounds,nodes:order.map(function(id){return nodes[id];}),edges:Object.keys(edges).map(function(k){return edges[k];})};
+}
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'));},ms);})]);}
+withTimeout(arenaLive(),8000)
+  .catch(function(){return getJSON('graph.json').then(function(g){if(!g.nodes||!g.nodes.length)throw 0;return g;});})
   .catch(function(){return window.HB_GRAPH||{rounds:[],nodes:[],edges:[]};})
   .then(initGraph);
 
